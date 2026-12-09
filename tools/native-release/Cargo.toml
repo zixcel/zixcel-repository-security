@@ -5,6 +5,6 @@ edition = "2024"
 publish = false
 [workspace]
 [dependencies]
-zix-cli = { git = "https://github.com/zixcel/cli", rev = "7fe5789b4beb0948bc58c559de8a560eb8a65794" }
+zix-cli = { git = "https://github.com/zixcel/cli", rev = "7a2a3e2aaba27c3ca96c77bc03a14971066a2336" }
 serde_json = "1.0"
 toml = "1.1.8"

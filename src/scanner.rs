@@ -169,8 +169,11 @@ impl Staging {
     }
 }
 fn exception_index(exceptions: &[Value]) -> Result<BTreeSet<String>> {
+    exception_index_on(exceptions, time::OffsetDateTime::now_utc().date())
+}
+
+fn exception_index_on(exceptions: &[Value], today: time::Date) -> Result<BTreeSet<String>> {
     let mut index = BTreeSet::new();
-    let today = chrono::Utc::now().date_naive();
     for e in exceptions {
         definitions::keys(
             e,
@@ -184,7 +187,10 @@ fn exception_index(exceptions: &[Value]) -> Result<BTreeSet<String>> {
                     .bytes()
                     .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
         )?;
-        let date = chrono::NaiveDate::parse_from_str(text(&e["expires"])?, "%Y-%m-%d")?;
+        let date = time::Date::parse(
+            text(&e["expires"])?,
+            time::macros::format_description!("[year]-[month padding:none]-[day padding:none]"),
+        )?;
         if date >= today
             && !text(&e["reason"])?.trim().is_empty()
             && !text(&e["reviewer"])?.trim().is_empty()
@@ -496,6 +502,31 @@ fn scan_mode(
         findings.push(f);
     }
     Ok(
-        json!({"schema":"zixcel://repository-security/receipt/v1","repository_id":repository_id,"scope":if directory {"directory-secret-disclosure/v1"} else {"source-secret-disclosure/v1"},"status":if !uninspected.is_empty(){"incomplete"}else if open>0{"findings"}else{"passed"},"checked_at":chrono::Utc::now().to_rfc3339(),"policy_digest_sha256":hash(&policy),"source_digest_sha256":source_digest,"rules_digest_sha256":rules_digest,"configuration_digest_sha256":hash(&config),"private_dictionary_digest_sha256":terms_digest,"definitions_digest_sha256":definitions_digest,"exceptions_digest_sha256":hash(&json!(settings.exceptions)),"engines":{"gitleaks":engine_state,"dependency-vulnerabilities":"not-run","sast":"not-run"},"inventory":inventory,"findings":findings,"uninspected":uninspected,"deleted_tracked_files":observed.deleted,"deleted_file_history_inspected":false,"open_findings":open,"reviewed_findings":findings.len()-open}),
+        json!({"schema":"zixcel://repository-security/receipt/v1","repository_id":repository_id,"scope":if directory {"directory-secret-disclosure/v1"} else {"source-secret-disclosure/v1"},"status":if !uninspected.is_empty(){"incomplete"}else if open>0{"findings"}else{"passed"},"checked_at":time::OffsetDateTime::now_utc().format(&time::format_description::well_known::Rfc3339)?.replace('Z', "+00:00"),"policy_digest_sha256":hash(&policy),"source_digest_sha256":source_digest,"rules_digest_sha256":rules_digest,"configuration_digest_sha256":hash(&config),"private_dictionary_digest_sha256":terms_digest,"definitions_digest_sha256":definitions_digest,"exceptions_digest_sha256":hash(&json!(settings.exceptions)),"engines":{"gitleaks":engine_state,"dependency-vulnerabilities":"not-run","sast":"not-run"},"inventory":inventory,"findings":findings,"uninspected":uninspected,"deleted_tracked_files":observed.deleted,"deleted_file_history_inspected":false,"open_findings":open,"reviewed_findings":findings.len()-open}),
     )
+}
+
+#[cfg(test)]
+mod expiry_tests {
+    use super::*;
+    #[test]
+    fn exception_expiry_includes_today_but_never_yesterday_or_invalid_dates() {
+        let today = time::macros::date!(2026 - 12 - 09);
+        for (date, expected) in [
+            ("2026-12-08", false),
+            ("2026-12-09", true),
+            ("2026-12-9", true),
+            ("2026-12-10", true),
+        ] {
+            let value = json!({"fingerprint":"a".repeat(64), "expires":date, "reason":"fixture", "reviewer":"fixture"});
+            assert_eq!(
+                exception_index_on(&[value], today)
+                    .unwrap()
+                    .contains(&"a".repeat(64)),
+                expected
+            );
+        }
+        let bad = json!({"fingerprint":"a".repeat(64), "expires":"2026-02-30", "reason":"fixture", "reviewer":"fixture"});
+        assert!(exception_index_on(&[bad], today).is_err());
+    }
 }

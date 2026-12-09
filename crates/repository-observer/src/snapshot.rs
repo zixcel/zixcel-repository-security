@@ -2,15 +2,18 @@ use crate::{
     Result,
     model::{Identity, Observation, Snapshot},
 };
-use chrono::Utc;
 use std::collections::BTreeMap;
+use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 pub(crate) fn finish(
     identity: Identity,
     observations: BTreeMap<String, Observation>,
 ) -> Result<Snapshot> {
     let mut snapshot = Snapshot {
         schema: "zix-repository-observation/v1".into(),
-        observed_at: Utc::now().to_rfc3339(),
+        observed_at: OffsetDateTime::now_utc()
+            .format(&Rfc3339)
+            .map_err(|_| "invalid_time")?
+            .replace('Z', "+00:00"),
         identity,
         observations,
         configuration_sha256: String::new(),
