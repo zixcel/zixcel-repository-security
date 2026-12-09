@@ -6,7 +6,7 @@ description = "Bounded local repository inspection with pinned Gitleaks"
 license = "Apache-2.0"
 repository = "https://github.com/zixcel/zixcel-repository-security"
 publish = false
-include = ["/src/*.rs", "/scripts/**", "/assets/**", "/examples/**", "/rust-toolchain.toml", "/tests/*.rs", "/tests/gitleaks-pin.json", "/Cargo.toml", "/Cargo.lock", "/README.md", "/docs/**", "/LICENSE*", "/NOTICE", "/THIRD_PARTY_NOTICES.md"]
+include = ["/src/*.rs", "/scripts/**", "/assets/**", "/examples/**", "/rust-toolchain.toml", "/tests/*.rs", "/tests/fixtures/topology-policy.json", "/tests/gitleaks-pin.json", "/Cargo.toml", "/Cargo.lock", "/README.md", "/docs/**", "/LICENSE*", "/NOTICE", "/THIRD_PARTY_NOTICES.md"]
 
 [workspace]
 members = ["crates/repository-observer"]
@@ -27,5 +27,7 @@ sha2 = "0.11.1"
 tar = "0.4.44"
 tempfile = "3.27.0"
 toml = "1.1.8+spec-1.1.0"
+# Topology Python tomllib accepts TOML 1.0; keep that syntax contract.
+toml10 = { package = "toml", version = "0.8.23" }
 unicode-normalization = "0.1.25"
 wait-timeout = "0.2.1"

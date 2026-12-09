@@ -1,0 +1,661 @@
+[
+  {
+    "name": "baseline",
+    "accept": true,
+    "files": {}
+  },
+  {
+    "name": "deny-root-registration",
+    "accept": false,
+    "files": {
+      "registration/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-state",
+    "accept": false,
+    "files": {
+      "state/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.local",
+    "accept": false,
+    "files": {
+      ".local/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.state",
+    "accept": false,
+    "files": {
+      ".state/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.data",
+    "accept": false,
+    "files": {
+      ".data/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-secrets",
+    "accept": false,
+    "files": {
+      "secrets/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-credentials",
+    "accept": false,
+    "files": {
+      "credentials/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-target",
+    "accept": false,
+    "files": {
+      "target/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-node_modules",
+    "accept": false,
+    "files": {
+      "node_modules/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-dist",
+    "accept": false,
+    "files": {
+      "dist/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-build",
+    "accept": false,
+    "files": {
+      "build/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-coverage",
+    "accept": false,
+    "files": {
+      "coverage/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.cache",
+    "accept": false,
+    "files": {
+      ".cache/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.pytest_cache",
+    "accept": false,
+    "files": {
+      ".pytest_cache/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.ruff_cache",
+    "accept": false,
+    "files": {
+      ".ruff_cache/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.mypy_cache",
+    "accept": false,
+    "files": {
+      ".mypy_cache/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.tox",
+    "accept": false,
+    "files": {
+      ".tox/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-.nox",
+    "accept": false,
+    "files": {
+      ".nox/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-root-htmlcov",
+    "accept": false,
+    "files": {
+      "htmlcov/fixture": "inert"
+    }
+  },
+  {
+    "name": "deny-src/node_modules/file",
+    "accept": false,
+    "files": {
+      "src/node_modules/file": "inert"
+    }
+  },
+  {
+    "name": "deny-src/__pycache__/file",
+    "accept": false,
+    "files": {
+      "src/__pycache__/file": "inert"
+    }
+  },
+  {
+    "name": "deny-x.pyc",
+    "accept": false,
+    "files": {
+      "x.pyc": "inert"
+    }
+  },
+  {
+    "name": "deny-x.tsbuildinfo",
+    "accept": false,
+    "files": {
+      "x.tsbuildinfo": "inert"
+    }
+  },
+  {
+    "name": "deny-vendor/x.tgz",
+    "accept": false,
+    "files": {
+      "vendor/x.tgz": "inert"
+    }
+  },
+  {
+    "name": "deny-x.tar.gz",
+    "accept": false,
+    "files": {
+      "x.tar.gz": "inert"
+    }
+  },
+  {
+    "name": "deny-x.zip",
+    "accept": false,
+    "files": {
+      "x.zip": "inert"
+    }
+  },
+  {
+    "name": "deny-x.whl",
+    "accept": false,
+    "files": {
+      "x.whl": "inert"
+    }
+  },
+  {
+    "name": "deny-x.crate",
+    "accept": false,
+    "files": {
+      "x.crate": "inert"
+    }
+  },
+  {
+    "name": "deny-x.profraw",
+    "accept": false,
+    "files": {
+      "x.profraw": "inert"
+    }
+  },
+  {
+    "name": "deny-x.profdata",
+    "accept": false,
+    "files": {
+      "x.profdata": "inert"
+    }
+  },
+  {
+    "name": "deny-.env",
+    "accept": false,
+    "files": {
+      ".env": "inert"
+    }
+  },
+  {
+    "name": "deny-.env.local",
+    "accept": false,
+    "files": {
+      ".env.local": "inert"
+    }
+  },
+  {
+    "name": "deny-.environment/file",
+    "accept": false,
+    "files": {
+      ".environment/file": "inert"
+    }
+  },
+  {
+    "name": "allow-.env.example",
+    "accept": true,
+    "files": {
+      ".env.example": "inert"
+    }
+  },
+  {
+    "name": "allow-.env.sample",
+    "accept": true,
+    "files": {
+      ".env.sample": "inert"
+    }
+  },
+  {
+    "name": "allow-.env.template",
+    "accept": true,
+    "files": {
+      ".env.template": "inert"
+    }
+  },
+  {
+    "name": "allow-src/main.rs",
+    "accept": true,
+    "files": {
+      "src/main.rs": "inert"
+    }
+  },
+  {
+    "name": "allow-nested/state/source.rs",
+    "accept": true,
+    "files": {
+      "nested/state/source.rs": "inert"
+    }
+  },
+  {
+    "name": "allow-nested/x.zip",
+    "accept": true,
+    "files": {
+      "nested/x.zip": "inert"
+    }
+  },
+  {
+    "name": "allow-nested/x.crate",
+    "accept": true,
+    "files": {
+      "nested/x.crate": "inert"
+    }
+  },
+  {
+    "name": "allow-nested/.env",
+    "accept": true,
+    "files": {
+      "nested/.env": "inert"
+    }
+  },
+  {
+    "name": "allow-日本語.rs",
+    "accept": true,
+    "files": {
+      "日本語.rs": "inert"
+    }
+  },
+  {
+    "name": "allow-line\nname.rs",
+    "accept": true,
+    "files": {
+      "line\nname.rs": "inert"
+    }
+  },
+  {
+    "name": "narrow-archive-exception",
+    "accept": true,
+    "files": {
+      "vendor/one.tgz": "inert"
+    },
+    "policy": {
+      "allowed_vendor_archives": [
+        "vendor/one.tgz"
+      ]
+    }
+  },
+  {
+    "name": "exception-does-not-cover-other",
+    "accept": false,
+    "files": {
+      "vendor/two.tgz": "inert"
+    },
+    "policy": {
+      "allowed_vendor_archives": [
+        "vendor/one.tgz"
+      ]
+    }
+  },
+  {
+    "name": "archive-exception-cannot-allow-root",
+    "accept": false,
+    "files": {
+      "one.zip": "inert"
+    },
+    "policy": {
+      "allowed_vendor_archives": [
+        "one.zip"
+      ]
+    }
+  },
+  {
+    "name": "invalid-exception-*.tgz",
+    "accept": false,
+    "files": {},
+    "policy": {
+      "allowed_vendor_archives": "*.tgz"
+    }
+  },
+  {
+    "name": "invalid-exception-[1]",
+    "accept": false,
+    "files": {},
+    "policy": {
+      "allowed_vendor_archives": [
+        1
+      ]
+    }
+  },
+  {
+    "name": "invalid-exception-None",
+    "accept": false,
+    "files": {},
+    "policy": {
+      "allowed_vendor_archives": null
+    }
+  },
+  {
+    "name": "invalid-exception-False",
+    "accept": false,
+    "files": {},
+    "policy": {
+      "allowed_vendor_archives": false
+    }
+  },
+  {
+    "name": "invalid-exception-{}",
+    "accept": false,
+    "files": {},
+    "policy": {
+      "allowed_vendor_archives": {}
+    }
+  },
+  {
+    "name": "declared-license-ignored",
+    "accept": true,
+    "files": {},
+    "policy": {
+      "license": "MIT"
+    }
+  },
+  {
+    "name": "source-exception-ignored",
+    "accept": false,
+    "files": {
+      "build/config.js": "inert"
+    },
+    "policy": {
+      "allowed_source_files": [
+        "build/config.js"
+      ]
+    }
+  },
+  {
+    "name": "invalid-unused-source-field-ignored",
+    "accept": true,
+    "files": {},
+    "policy": {
+      "allowed_source_files": 3
+    }
+  },
+  {
+    "name": "wrong-Cargo.toml",
+    "accept": false,
+    "files": {
+      "Cargo.toml": "[package]\nname=\"fixture\"\nlicense=\"MIT\"\n"
+    }
+  },
+  {
+    "name": "missing-license-Cargo.toml",
+    "accept": false,
+    "files": {
+      "Cargo.toml": "[package]\nname=\"fixture\"\n"
+    }
+  },
+  {
+    "name": "license-object-Cargo.toml",
+    "accept": true,
+    "files": {
+      "Cargo.toml": "[package]\nname=\"fixture\"\nlicense={text=\"Apache-2.0\"}\n"
+    }
+  },
+  {
+    "name": "empty-section-Cargo.toml",
+    "accept": true,
+    "files": {
+      "Cargo.toml": "[package]\n"
+    }
+  },
+  {
+    "name": "non-object-Cargo.toml",
+    "accept": false,
+    "files": {
+      "Cargo.toml": "package=[]\n"
+    }
+  },
+  {
+    "name": "missing-Cargo.toml",
+    "accept": true,
+    "files": {},
+    "remove": [
+      "Cargo.toml"
+    ]
+  },
+  {
+    "name": "wrong-pyproject.toml",
+    "accept": false,
+    "files": {
+      "pyproject.toml": "[project]\nname=\"fixture\"\nlicense=\"MIT\"\n"
+    }
+  },
+  {
+    "name": "missing-license-pyproject.toml",
+    "accept": false,
+    "files": {
+      "pyproject.toml": "[project]\nname=\"fixture\"\n"
+    }
+  },
+  {
+    "name": "license-object-pyproject.toml",
+    "accept": true,
+    "files": {
+      "pyproject.toml": "[project]\nname=\"fixture\"\nlicense={text=\"Apache-2.0\"}\n"
+    }
+  },
+  {
+    "name": "empty-section-pyproject.toml",
+    "accept": true,
+    "files": {
+      "pyproject.toml": "[project]\n"
+    }
+  },
+  {
+    "name": "non-object-pyproject.toml",
+    "accept": false,
+    "files": {
+      "pyproject.toml": "project=[]\n"
+    }
+  },
+  {
+    "name": "missing-pyproject.toml",
+    "accept": true,
+    "files": {},
+    "remove": [
+      "pyproject.toml"
+    ]
+  },
+  {
+    "name": "npm-valid",
+    "accept": true,
+    "files": {
+      "package.json": "{\"license\":\"Apache-2.0\"}"
+    }
+  },
+  {
+    "name": "npm-invalid-{\"license\":\"MIT\"}",
+    "accept": false,
+    "files": {
+      "package.json": "{\"license\":\"MIT\"}"
+    }
+  },
+  {
+    "name": "npm-invalid-{}",
+    "accept": false,
+    "files": {
+      "package.json": "{}"
+    }
+  },
+  {
+    "name": "npm-invalid-[]",
+    "accept": false,
+    "files": {
+      "package.json": "[]"
+    }
+  },
+  {
+    "name": "npm-invalid-{\"license\":{\"text\":\"Apache-2.0\"}}",
+    "accept": false,
+    "files": {
+      "package.json": "{\"license\":{\"text\":\"Apache-2.0\"}}"
+    }
+  },
+  {
+    "name": "npm-invalid-not json",
+    "accept": false,
+    "files": {
+      "package.json": "not json"
+    },
+    "diagnostic_contract": {
+      "python_stderr": "Expecting value: line 1 column 1 (char 0)\n",
+      "rust_stderr": "Invalid package.json\n",
+      "reason": "Intentional syntax diagnostic normalization; reject with exit 1, empty stdout, fixed context, no manifest contents. No acceptance change."
+    }
+  },
+  {
+    "name": "missing-LICENSE",
+    "accept": false,
+    "files": {},
+    "remove": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "missing-NOTICE",
+    "accept": false,
+    "files": {},
+    "remove": [
+      "NOTICE"
+    ]
+  },
+  {
+    "name": "missing-CONTRIBUTING.md",
+    "accept": false,
+    "files": {},
+    "remove": [
+      "CONTRIBUTING.md"
+    ]
+  },
+  {
+    "name": "missing-CODE_OF_CONDUCT.md",
+    "accept": false,
+    "files": {},
+    "remove": [
+      "CODE_OF_CONDUCT.md"
+    ]
+  },
+  {
+    "name": "missing-SECURITY.md",
+    "accept": false,
+    "files": {},
+    "remove": [
+      "SECURITY.md"
+    ]
+  },
+  {
+    "name": "missing-.github/pull_request_template.md",
+    "accept": false,
+    "files": {},
+    "remove": [
+      ".github/pull_request_template.md"
+    ]
+  },
+  {
+    "name": "missing-.github/ISSUE_TEMPLATE/config.yml",
+    "accept": false,
+    "files": {},
+    "remove": [
+      ".github/ISSUE_TEMPLATE/config.yml"
+    ]
+  },
+  {
+    "name": "invalid-policy-[]",
+    "accept": false,
+    "files": {},
+    "policy": "[]"
+  },
+  {
+    "name": "invalid-policy-null",
+    "accept": false,
+    "files": {},
+    "policy": "null"
+  },
+  {
+    "name": "invalid-policy-{\"allowed_vendor_archives\":null}",
+    "accept": false,
+    "files": {},
+    "policy": "{\"allowed_vendor_archives\":null}"
+  },
+  {
+    "name": "invalid-policy-not json",
+    "accept": false,
+    "files": {},
+    "policy": "not json",
+    "diagnostic_contract": {
+      "python_stderr": "Expecting value: line 1 column 1 (char 0)\n",
+      "rust_stderr": "Invalid OSS policy JSON\n",
+      "reason": "Intentional syntax diagnostic normalization; reject with exit 1, empty stdout, fixed context, no manifest contents. No acceptance change."
+    }
+  },
+  {
+    "name": "deleted-tracked-forbidden",
+    "accept": false,
+    "files": {
+      "state/file": "inert"
+    },
+    "remove": [
+      "state/file"
+    ]
+  },
+  {
+    "name": "tracked-child-manifest-outside-old-scope",
+    "accept": true,
+    "files": {
+      "crates/child/Cargo.toml": "[package]\nname=\"child\"\nlicense=\"MIT\"\n"
+    }
+  },
+  {
+    "name": "toml11-inline-newline",
+    "accept": false,
+    "files": {
+      "Cargo.toml": "package = {\n name=\"fixture\",\n license=\"Apache-2.0\",\n}\n"
+    },
+    "diagnostic_contract": {
+      "python_stderr": "Invalid initial character for a key part (at line 1, column 12)\n",
+      "rust_stderr": "Invalid manifest TOML\n",
+      "reason": "Intentional syntax diagnostic normalization; reject with exit 1, empty stdout, fixed context, no manifest contents. No acceptance change."
+    }
+  }
+]
