@@ -74,6 +74,9 @@ enum Commands {
     CheckOssPolicy {
         #[arg(long)]
         root: PathBuf,
+        /// Preserve the managed Topology Python v1 policy contract.
+        #[arg(long)]
+        topology_v1: bool,
     },
 }
 #[derive(Args)]
@@ -339,8 +342,15 @@ pub fn run(cli: Cli) -> Result<i32> {
             println!("{}", json!({"status":"provisioned","version":"8.30.1"}));
             Ok(0)
         }
-        Commands::CheckOssPolicy { root } => {
-            maintenance::oss(&root)?;
+        Commands::CheckOssPolicy { root, topology_v1 } => {
+            if topology_v1 {
+                if let Err(error) = maintenance::oss_topology(&root) {
+                    eprintln!("{error}");
+                    return Ok(1);
+                }
+            } else {
+                maintenance::oss(&root)?;
+            }
             println!("Repository community, license, and artifact policy checks passed.");
             Ok(0)
         }
