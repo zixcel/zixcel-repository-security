@@ -40,9 +40,17 @@ jobs:
           cargo +1.97.1 build --locked --release -p zixcel-repository-observer
       - name: Audit the resolved observer and build tool graphs
         run: |
-          cargo install cargo-audit --version 0.22.2 --locked --no-default-features --root "$RUNNER_TEMP/audit"
-          "$RUNNER_TEMP/audit/bin/cargo-audit" audit --deny warnings
-          "$RUNNER_TEMP/audit/bin/cargo-audit" audit --file tools/native-release/Cargo.lock --deny warnings
+          set -euo pipefail
+          audit_dir="$(mktemp -d "$RUNNER_TEMP/rustsec-audit.XXXXXX")"
+          asset=cargo-audit-x86_64-unknown-linux-gnu-v0.23.0
+          curl --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/$asset.tgz" \
+            --output "$audit_dir/audit.tgz"
+          printf '%s  %s\n' b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59 "$audit_dir/audit.tgz" | sha256sum --check --strict
+          tar -xOzf "$audit_dir/audit.tgz" "$asset/cargo-audit" > "$audit_dir/cargo-audit"
+          chmod 700 "$audit_dir/cargo-audit"
+          "$audit_dir/cargo-audit" audit --deny warnings
+          "$audit_dir/cargo-audit" audit --file tools/native-release/Cargo.lock --deny warnings
       - name: Bundle exactly this source with dependency notices
         env:
           CARGO: cargo
